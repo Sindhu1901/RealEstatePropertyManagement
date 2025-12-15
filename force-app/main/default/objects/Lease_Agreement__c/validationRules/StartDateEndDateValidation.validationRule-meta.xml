@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StartDateEndDateValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    ISBLANK(Start_Date__c),
+    ISBLANK(End_Date__c),
+    AND(
+        
+        End_Date__c &lt;= ADDMONTHS(Start_Date__c, 12)
+    )
+)</errorConditionFormula>
+    <errorMessage>Please give the correct Date. Lease duration must be a minimum of 1 year from the Start Date</errorMessage>
+</ValidationRule>
